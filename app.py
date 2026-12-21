@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import os
@@ -50,20 +51,12 @@ def load_dataset():
         "articles.csv"
     )
 
-<<<<<<< HEAD
-    gdown.download(
-        id=file_id,
-        output=output_path,
-        quiet=False
-    )
-=======
     if not os.path.exists(output_path):
         gdown.download(
             id=file_id,
             output=output_path,
             quiet=False
         )
->>>>>>> 50bc9becc9154c8f88427da09bcf2c1d6bf2b43c
 
     return pd.read_csv(output_path)
 
