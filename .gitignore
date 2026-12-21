@@ -24,3 +24,6 @@ Thumbs.db
 # Large datasets and generated CSV files
 data/*.csv
 outputs/*.csv
+!outputs/baseline_anomalies.csv
+!outputs/correction_map.csv
+!outputs/final_corrected_data.csv

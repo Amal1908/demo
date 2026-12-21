@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import os
+import tempfile
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -42,7 +43,23 @@ st.divider()
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("data/articles.csv")
+
+    import gdown
+
+    file_id = "1WzYGiIJqgvKTF-hZfAMkKZYefd8gI9gm"
+
+    output_path = os.path.join(
+        tempfile.gettempdir(),
+        "articles.csv"
+    )
+
+    gdown.download(
+        id=file_id,
+        output=output_path,
+        quiet=False
+    )
+
+    return pd.read_csv(output_path)
 
 
 df = load_dataset()
