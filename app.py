@@ -1,7 +1,7 @@
-
 import streamlit as st
 import pandas as pd
 import os
+import tempfile
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -13,7 +13,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
 
 # ==========================================
 # DASHBOARD HEADER
@@ -35,18 +34,33 @@ st.markdown(
 
 st.divider()
 
-
 # ==========================================
 # LOAD DATASET
 # ==========================================
 
 @st.cache_data
 def load_dataset():
-    return pd.read_csv("data/articles.csv")
+
+    import gdown
+
+    file_id = "1WzYGiIJqgvKTF-hZfAMkKZYefd8gI9gm"
+
+    output_path = os.path.join(
+        tempfile.gettempdir(),
+        "articles.csv"
+    )
+
+    if not os.path.exists(output_path):
+        gdown.download(
+            id=file_id,
+            output=output_path,
+            quiet=False
+        )
+
+    return pd.read_csv(output_path)
 
 
 df = load_dataset()
-
 
 # ==========================================
 # SIDEBAR NAVIGATION
@@ -68,7 +82,6 @@ page = st.sidebar.radio(
 st.sidebar.divider()
 st.sidebar.caption("Autonomous Data Quality Intelligence")
 
-
 # ==========================================
 # DASHBOARD OVERVIEW
 # ==========================================
@@ -83,7 +96,6 @@ if page == "Dashboard Overview":
     col2.metric("Total Features", df.shape[1])
     col3.metric("Missing Values", int(df.isnull().sum().sum()))
 
-
 # ==========================================
 # DATASET PREVIEW
 # ==========================================
@@ -96,7 +108,6 @@ elif page == "Dataset Preview":
         df.head(10),
         use_container_width=True
     )
-
 
 # ==========================================
 # ANOMALY DETECTION
@@ -131,7 +142,6 @@ elif page == "Anomaly Detection":
     else:
 
         st.warning("Baseline anomalies file not found.")
-
 
 # ==========================================
 # SELF-CORRECTION
@@ -171,7 +181,6 @@ elif page == "Self-Correction":
         else:
 
             st.warning(f"{title} file not found.")
-
 
 # ==========================================
 # EDA VISUALIZATIONS
